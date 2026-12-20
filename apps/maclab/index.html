@@ -1471,6 +1471,40 @@
 
     </style>
 
+<style id="khepri-cinematic">
+.khepri-cinematic-logo {
+    -webkit-mask-image:
+        linear-gradient(to right,
+            transparent, black 18%, black 82%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 14%, black 78%, transparent);
+
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    animation: khepri-glow 6s ease-in-out infinite;
+    transition: transform .6s ease;
+}
+
+.khepri-cinematic-logo:hover {
+    transform: scale(1.025);
+}
+
+@keyframes khepri-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khepri-cinematic-logo {
+        animation: none;
+        transition: none;
+    }
+}
+</style>
 </head>
 
 
@@ -1546,7 +1580,7 @@
         <img
             src="../../assets/images/rsc-khepri.png"
             alt="RSC Khepri"
-            class="maclab-logo"
+            class="khepri-cinematic-logo maclab-logo"
         >
 
 

@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RSC Loki | HTML Mail Studio</title>
 
-    <style>
+
+
+
+
+<style>
 
         /* =========================================================
            VARIABLES
@@ -13,38 +17,26 @@
 
         :root {
 
-            --bg:
-                #03080d;
+            --bg: #03070d;
+            --bg-soft: #07111d;
 
-            --panel:
-                #07111b;
+            --panel: rgba(9, 22, 36, 0.90);
+            --panel-dark: rgba(4, 11, 18, 0.96);
 
-            --panel-light:
-                #0b1c2c;
+            --blue: #00a8ff;
+            --blue-light: #58d8ff;
 
-            --blue:
-                #00a8ff;
+            --red: #ff334f;
 
-            --blue-light:
-                #58d8ff;
+            --green: #38d996;
+            --orange: #ffb347;
 
-            --red:
-                #ff304f;
+            --text: #f4f8fc;
+            --muted: #93a9bb;
 
-            --green:
-                #4cff91;
+            --border: rgba(67, 186, 255, 0.20);
 
-            --text:
-                #edf6fc;
-
-            --muted:
-                #8fa7b8;
-
-            --border:
-                rgba(255, 255, 255, 0.09);
-
-            --max-width:
-                1180px;
+            --max-width: 1200px;
         }
 
 
@@ -54,49 +46,68 @@
 
         * {
 
-            margin:
-                0;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
 
-            padding:
-                0;
-
-            box-sizing:
-                border-box;
         }
 
 
         html {
 
-            scroll-behavior:
-                smooth;
+            scroll-behavior: smooth;
+
         }
 
 
         body {
 
             font-family:
+                Inter,
+                "Segoe UI",
                 Arial,
-                Helvetica,
                 sans-serif;
 
             background:
-                var(--bg);
 
-            color:
-                var(--text);
+                radial-gradient(
+                    circle at 20% 0%,
+                    rgba(0, 168, 255, 0.16),
+                    transparent 32%
+                ),
 
-            line-height:
-                1.6;
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(255, 51, 79, 0.08),
+                    transparent 28%
+                ),
+
+                linear-gradient(
+                    180deg,
+                    #02060b 0%,
+                    #06101a 50%,
+                    #02060b 100%
+                );
+
+            color: var(--text);
+
+            line-height: 1.6;
+
         }
 
 
         a {
 
-            text-decoration:
-                none;
+            color: inherit;
+            text-decoration: none;
 
-            color:
-                inherit;
+        }
+
+
+        img {
+
+            max-width: 100%;
+
         }
 
 
@@ -106,24 +117,21 @@
 
         header {
 
-            position:
-                sticky;
+            position: sticky;
 
-            top:
-                0;
+            top: 0;
 
-            z-index:
-                1000;
+            z-index: 1000;
 
             background:
-                rgba(3, 8, 13, 0.94);
+                rgba(3, 7, 13, 0.93);
 
             backdrop-filter:
                 blur(14px);
 
             border-bottom:
-                1px solid
-                var(--border);
+                1px solid var(--border);
+
         }
 
 
@@ -135,36 +143,32 @@
             margin:
                 auto;
 
-            min-height:
-                70px;
-
             padding:
-                0 24px;
+                17px 24px;
 
             display:
                 flex;
 
-            align-items:
-                center;
-
             justify-content:
                 space-between;
 
-            gap:
-                25px;
+            align-items:
+                center;
+
         }
 
 
         .brand {
 
             font-size:
-                1.25rem;
+                1.35rem;
 
             font-weight:
                 800;
 
-            white-space:
-                nowrap;
+            letter-spacing:
+                2px;
+
         }
 
 
@@ -172,6 +176,7 @@
 
             color:
                 var(--blue);
+
         }
 
 
@@ -179,6 +184,7 @@
 
             color:
                 var(--red);
+
         }
 
 
@@ -191,20 +197,22 @@
                 center;
 
             gap:
-                25px;
+                26px;
+
+            color:
+                #c9d8e4;
 
             font-size:
-                0.90rem;
+                0.94rem;
+
         }
 
 
         .nav-links a {
 
-            color:
-                #c6d5df;
-
             transition:
                 0.25s;
+
         }
 
 
@@ -212,20 +220,32 @@
 
             color:
                 var(--blue-light);
+
         }
 
 
-        .nav-links .back {
+        .back {
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                7px;
 
             padding:
                 8px 14px;
 
-            border:
-                1px solid
-                var(--border);
+            color:
+                var(--blue-light);
 
-            border-radius:
-                7px;
+        }
+
+
+        .back:hover {
+
+            background:
+                rgba(0, 168, 255, 0.08);
+
         }
 
 
@@ -236,7 +256,17 @@
         .hero {
 
             min-height:
-                calc(100vh - 70px);
+                820px;
+
+            padding:
+                70px 24px
+                90px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
 
             display:
                 flex;
@@ -244,28 +274,83 @@
             align-items:
                 center;
 
-            justify-content:
-                center;
+        }
 
-            text-align:
-                center;
 
-            padding:
-                80px 24px;
+        .hero::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                900px;
+
+            height:
+                900px;
+
+            left:
+                50%;
+
+            top:
+                -350px;
+
+            transform:
+                translateX(-50%);
+
+            border-radius:
+                50%;
 
             background:
 
                 radial-gradient(
-                    circle at 50% 20%,
-                    rgba(0, 168, 255, 0.13),
-                    transparent 35%
-                ),
+                    circle,
+                    rgba(0, 168, 255, 0.14),
+                    transparent 65%
+                );
+
+            pointer-events:
+                none;
+
+        }
+
+
+        .hero::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                650px;
+
+            height:
+                650px;
+
+            right:
+                -300px;
+
+            bottom:
+                -250px;
+
+            border-radius:
+                50%;
+
+            background:
 
                 radial-gradient(
-                    circle at 75% 60%,
-                    rgba(255, 48, 79, 0.05),
-                    transparent 35%
+                    circle,
+                    rgba(255, 51, 79, 0.08),
+                    transparent 65%
                 );
+
+            pointer-events:
+                none;
+
         }
 
 
@@ -275,33 +360,46 @@
                 100%;
 
             max-width:
-                1000px;
+                var(--max-width);
 
             margin:
                 auto;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            text-align:
+                center;
+
         }
 
 
-        .maclab-logo {
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .cracklab-logo {
+
+            width:
+                min(430px, 85vw);
+
+            margin:
+                0 auto
+                30px;
 
             display:
                 block;
 
-            width:
-                min(430px, 88vw);
-
-            height:
-                auto;
-
-            margin:
-                0 auto 25px;
-
             filter:
 
                 drop-shadow(
-                    0 0 22px
-                    rgba(0, 168, 255, 0.18)
+                    0 0 30px
+                    rgba(0, 168, 255, 0.25)
                 );
+
         }
 
 
@@ -310,27 +408,27 @@
             display:
                 inline-block;
 
-            margin-bottom:
-                18px;
-
             padding:
-                6px 13px;
+                5px 13px;
+
+            margin-bottom:
+                17px;
 
             border-radius:
-                999px;
-
-            border:
-                1px solid
-                rgba(76, 255, 145, 0.30);
-
-            background:
-                rgba(76, 255, 145, 0.07);
+                30px;
 
             color:
                 var(--green);
 
+            background:
+                rgba(56, 217, 150, 0.10);
+
+            border:
+                1px solid
+                rgba(56, 217, 150, 0.30);
+
             font-size:
-                0.78rem;
+                0.74rem;
 
             font-weight:
                 700;
@@ -340,28 +438,30 @@
 
             text-transform:
                 uppercase;
+
         }
 
 
         .eyebrow {
 
             color:
-                var(--blue);
+                var(--blue-light);
 
             text-transform:
                 uppercase;
 
             letter-spacing:
-                3px;
+                4px;
 
             font-size:
-                0.78rem;
+                0.80rem;
 
             font-weight:
                 700;
 
             margin-bottom:
-                12px;
+                15px;
+
         }
 
 
@@ -370,16 +470,17 @@
             font-size:
 
                 clamp(
-                    2.8rem,
+                    3rem,
                     7vw,
                     5.5rem
                 );
 
             line-height:
-                1.05;
+                1;
 
             margin-bottom:
                 22px;
+
         }
 
 
@@ -387,6 +488,7 @@
 
             color:
                 var(--blue);
+
         }
 
 
@@ -394,6 +496,7 @@
 
             color:
                 var(--red);
+
         }
 
 
@@ -403,13 +506,15 @@
                 800px;
 
             margin:
-                0 auto 20px;
+                0 auto
+                20px;
 
             color:
                 #b9c9d6;
 
             font-size:
                 1.10rem;
+
         }
 
 
@@ -420,6 +525,7 @@
 
             margin-bottom:
                 30px;
+
         }
 
 
@@ -436,6 +542,7 @@
 
             gap:
                 14px;
+
         }
 
 
@@ -455,7 +562,7 @@
                 center;
 
             min-width:
-                215px;
+                195px;
 
             padding:
                 13px 24px;
@@ -468,6 +575,7 @@
 
             transition:
                 0.25s;
+
         }
 
 
@@ -482,6 +590,7 @@
             border:
                 1px solid
                 var(--blue);
+
         }
 
 
@@ -497,6 +606,7 @@
 
                 0 0 25px
                 rgba(0, 168, 255, 0.30);
+
         }
 
 
@@ -511,6 +621,7 @@
             border:
                 1px solid
                 var(--blue);
+
         }
 
 
@@ -519,8 +630,6 @@
             background:
                 rgba(0, 168, 255, 0.08);
 
-            transform:
-                translateY(-2px);
         }
 
 
@@ -532,6 +641,7 @@
 
             padding:
                 90px 24px;
+
         }
 
 
@@ -542,6 +652,7 @@
 
             margin:
                 auto;
+
         }
 
 
@@ -551,10 +662,12 @@
                 center;
 
             max-width:
-                800px;
+                780px;
 
             margin:
-                0 auto 50px;
+                0 auto
+                50px;
+
         }
 
 
@@ -574,6 +687,7 @@
 
             font-size:
                 0.78rem;
+
         }
 
 
@@ -592,6 +706,7 @@
                     4vw,
                     3rem
                 );
+
         }
 
 
@@ -599,6 +714,7 @@
 
             color:
                 var(--muted);
+
         }
 
 
@@ -616,6 +732,7 @@
                     rgba(0, 168, 255, 0.035),
                     transparent
                 );
+
         }
 
 
@@ -649,6 +766,7 @@
 
                 0 0 35px
                 rgba(0, 168, 255, 0.10);
+
         }
 
 
@@ -662,6 +780,7 @@
 
             background:
                 #02070c;
+
         }
 
 
@@ -683,6 +802,7 @@
 
                 1px solid
                 rgba(255, 255, 255, 0.08);
+
         }
 
 
@@ -699,6 +819,7 @@
 
             font-size:
                 0.92rem;
+
         }
 
 
@@ -720,6 +841,7 @@
 
             gap:
                 22px;
+
         }
 
 
@@ -740,6 +862,7 @@
 
             transition:
                 0.3s;
+
         }
 
 
@@ -755,6 +878,7 @@
 
                 0 18px 45px
                 rgba(0, 0, 0, 0.28);
+
         }
 
 
@@ -765,6 +889,7 @@
 
             margin-bottom:
                 15px;
+
         }
 
 
@@ -775,6 +900,7 @@
 
             font-size:
                 1.25rem;
+
         }
 
 
@@ -785,21 +911,23 @@
 
             font-size:
                 0.92rem;
+
         }
 
 
         /* =========================================================
-           CHARSETS
+           FORMATOS
         ========================================================= */
 
-        .charset-section {
+        .formats-section {
 
             background:
                 rgba(0, 0, 0, 0.14);
+
         }
 
 
-        .charset-grid {
+        .formats-grid {
 
             display:
                 grid;
@@ -808,15 +936,16 @@
 
                 repeat(
                     auto-fit,
-                    minmax(190px, 1fr)
+                    minmax(180px, 1fr)
                 );
 
             gap:
                 18px;
+
         }
 
 
-        .charset-card {
+        .format-card {
 
             padding:
                 28px 20px;
@@ -841,20 +970,22 @@
 
             transition:
                 0.25s;
+
         }
 
 
-        .charset-card:hover {
+        .format-card:hover {
 
             transform:
                 translateY(-4px);
 
             border-color:
                 rgba(0, 168, 255, 0.50);
+
         }
 
 
-        .charset-card strong {
+        .format-card strong {
 
             display:
                 block;
@@ -863,47 +994,50 @@
                 var(--blue-light);
 
             font-size:
-                1.15rem;
+                1.25rem;
 
             margin-bottom:
                 8px;
+
         }
 
 
-        .charset-card span {
+        .format-card span {
 
             color:
                 var(--muted);
 
             font-size:
                 0.88rem;
+
         }
 
 
         /* =========================================================
-           PATTERNS
+           MOTORES
         ========================================================= */
 
-        .pattern-grid {
+        .security-grid {
 
             display:
                 grid;
 
             grid-template-columns:
-                repeat(4, 1fr);
+                repeat(3, 1fr);
 
             gap:
                 20px;
 
             max-width:
-                950px;
+                1000px;
 
             margin:
                 auto;
+
         }
 
 
-        .pattern-card {
+        .security-card {
 
             padding:
                 32px 22px;
@@ -920,49 +1054,29 @@
 
             border-radius:
                 14px;
+
         }
 
 
-        .pattern-symbol {
-
-            display:
-                block;
-
-            color:
-                var(--green);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                2rem;
-
-            font-weight:
-                800;
-
-            margin-bottom:
-                10px;
-        }
-
-
-        .pattern-card h3 {
+        .security-card h3 {
 
             color:
                 var(--blue-light);
 
             margin-bottom:
                 8px;
+
         }
 
 
-        .pattern-card p {
+        .security-card p {
 
             color:
                 var(--muted);
 
             font-size:
                 0.90rem;
+
         }
 
 
@@ -996,6 +1110,7 @@
 
                 0 18px 50px
                 rgba(0, 0, 0, 0.35);
+
         }
 
 
@@ -1017,6 +1132,7 @@
 
                 1px solid
                 rgba(255, 255, 255, 0.07);
+
         }
 
 
@@ -1037,13 +1153,7 @@
 
             overflow-x:
                 auto;
-        }
 
-
-        .terminal-line {
-
-            white-space:
-                nowrap;
         }
 
 
@@ -1054,6 +1164,7 @@
 
             margin-right:
                 8px;
+
         }
 
 
@@ -1061,17 +1172,19 @@
 
             color:
                 #f4f8fc;
+
         }
 
 
         /* =========================================================
-           DOWNLOAD
+           DOWNLOAD / INSTALL
         ========================================================= */
 
         .download-section {
 
             background:
                 rgba(0, 0, 0, 0.12);
+
         }
 
 
@@ -1106,6 +1219,7 @@
                 ),
 
                 var(--panel);
+
         }
 
 
@@ -1116,23 +1230,26 @@
 
             margin-bottom:
                 15px;
+
         }
 
 
-        .download-box > p {
+        .download-box p {
 
             max-width:
                 670px;
 
             margin:
-                0 auto 25px;
+                0 auto
+                25px;
 
             color:
                 var(--muted);
+
         }
 
 
-        .download-buttons {
+        .download-actions {
 
             display:
                 flex;
@@ -1146,8 +1263,9 @@
             gap:
                 14px;
 
-            margin-bottom:
-                25px;
+            margin-top:
+                28px;
+
         }
 
 
@@ -1157,56 +1275,77 @@
                 22px !important;
 
             margin-bottom:
-                12px !important;
+                0 !important;
 
             color:
-                #c6d5df !important;
+                var(--muted);
 
             font-size:
-                0.92rem;
+                0.90rem;
+
         }
 
 
-        .checksum {
+        .checksum-box {
 
             max-width:
-                760px !important;
+                760px;
 
             margin:
-                0 auto 28px !important;
+                20px auto
+                0;
 
             padding:
-                15px;
+                18px 20px;
 
             border-radius:
-                8px;
+                10px;
 
             background:
-                #010407;
+                rgba(0, 0, 0, 0.28);
 
             border:
                 1px solid
-                rgba(0, 168, 255, 0.22);
+                var(--border);
 
-            color:
-                var(--muted) !important;
-
-            font-size:
-                0.82rem !important;
-
-            overflow-wrap:
-                anywhere;
         }
 
 
-        .checksum code {
+        .checksum-title {
+
+            display:
+                block;
 
             color:
-                var(--green);
+                var(--blue-light);
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .checksum-box code {
+
+            display:
+                block;
+
+            color:
+                #d8e8f3;
 
             font-family:
                 "Courier New",
                 monospace;
+
+            font-size:
+                0.80rem;
+
+            word-break:
+                break-all;
+
         }
 
 
@@ -1215,14 +1354,15 @@
             margin-top:
                 30px;
 
-            margin-bottom:
-                12px;
-
             color:
-                var(--blue-light);
+                #d9e6ef;
+
+            font-size:
+                0.92rem;
 
             font-weight:
-                700;
+                600;
+
         }
 
 
@@ -1232,13 +1372,11 @@
                 650px;
 
             margin:
-                10px auto 0;
+                16px auto
+                0;
 
             padding:
                 15px 20px;
-
-            text-align:
-                left;
 
             border-radius:
                 8px;
@@ -1259,6 +1397,7 @@
 
             overflow-x:
                 auto;
+
         }
 
 
@@ -1266,6 +1405,35 @@
 
             color:
                 var(--green);
+
+        }
+
+
+        .release-link {
+
+            display:
+                inline-block;
+
+            margin-top:
+                22px;
+
+            color:
+                var(--blue-light);
+
+            font-size:
+                0.88rem;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .release-link:hover {
+
+            color:
+                var(--text);
+
         }
 
 
@@ -1279,6 +1447,7 @@
 
             font-size:
                 0.85rem;
+
         }
 
 
@@ -1309,6 +1478,7 @@
 
             background:
                 var(--panel);
+
         }
 
 
@@ -1316,6 +1486,7 @@
 
             margin-bottom:
                 15px;
+
         }
 
 
@@ -1329,6 +1500,7 @@
 
             margin:
                 auto;
+
         }
 
 
@@ -1350,6 +1522,7 @@
             border-top:
                 1px solid
                 var(--border);
+
         }
 
 
@@ -1363,6 +1536,7 @@
 
             margin-bottom:
                 7px;
+
         }
 
 
@@ -1373,6 +1547,7 @@
 
             font-size:
                 0.88rem;
+
         }
 
 
@@ -1383,6 +1558,7 @@
 
             color:
                 #d9e6ef;
+
         }
 
 
@@ -1392,18 +1568,21 @@
 
         @media (max-width: 900px) {
 
-            .pattern-grid {
+            .security-grid {
 
                 grid-template-columns:
-                    repeat(2, 1fr);
+                    1fr;
+
             }
 
 
-            .maclab-logo {
+            .cracklab-logo {
 
                 width:
                     min(350px, 82vw);
+
             }
+
         }
 
 
@@ -1413,6 +1592,7 @@
 
                 display:
                     none;
+
             }
 
 
@@ -1423,6 +1603,7 @@
 
                 padding-top:
                     60px;
+
             }
 
 
@@ -1430,6 +1611,7 @@
 
                 padding:
                     65px 18px;
+
             }
 
 
@@ -1437,26 +1619,14 @@
 
                 padding:
                     30px 22px;
+
             }
 
-
-            .pattern-grid {
-
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .terminal {
-
-                font-size:
-                    0.82rem;
-            }
         }
 
     </style>
-<style id="khepri-cinematic">
-.khepri-cinematic-logo {
+<style id="anubis-cinematic">
+.cracklab-logo {
     -webkit-mask-image:
         linear-gradient(to right,
             transparent, black 18%, black 82%, transparent),
@@ -1469,28 +1639,26 @@
     border: none !important;
     box-shadow: none !important;
 
-    animation: khepri-glow 6s ease-in-out infinite;
+    animation: anubis-glow 6s ease-in-out infinite;
     transition: transform .6s ease;
 }
 
-.khepri-cinematic-logo:hover {
+.cracklab-logo:hover {
     transform: scale(1.025);
 }
 
-@keyframes khepri-glow {
+@keyframes anubis-glow {
     0%, 100% { filter: brightness(1); }
     50% { filter: brightness(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .khepri-cinematic-logo {
+    .cracklab-logo {
         animation: none;
         transition: none;
     }
 }
 </style>
-
-
 </head>
 
 <body>
@@ -1505,7 +1673,7 @@
         <div class="nav-links">
             <a href="#interfaz">Interfaz</a>
             <a href="#caracteristicas">Características</a>
-            <a href="#desarrollo">Desarrollo</a>
+            <a href="#instalacion">Desarrollo</a>
             <a href="../../#aplicaciones" class="back">
                 ← Volver a RSC
             </a>
@@ -1521,7 +1689,7 @@
         <img
             src="../../assets/images/rsc-loki.png"
             alt="RSC Loki"
-            class="khepri-cinematic-logo maclab-logo loki-logo"
+            class="cracklab-logo"
         >
 
         <div>
@@ -1547,17 +1715,16 @@
             HTML • CSS • JavaScript • Kali Linux
         </div>
 
-        <div class="hero-buttons">
-            <a href="#interfaz"
-               class="button button-primary">
-                Ver la aplicación
-            </a>
 
-            <a href="../../#aplicaciones"
-               class="button button-secondary">
-                Aplicaciones RSC
-            </a>
-        </div>
+    <div class="hero-buttons">
+        <a href="#instalacion" class="button button-primary">
+            Descargar para Kali
+        </a>
+        <a href="#interfaz" class="button button-secondary">
+            Ver la aplicación
+        </a>
+    </div>
+
 
     </div>
 </section>
@@ -1645,30 +1812,7 @@
     </div>
 </section>
 
-<section id="desarrollo" class="download-section">
-    <div class="container">
-        <div class="download-box">
 
-            <div class="eyebrow">
-                RSC Development
-            </div>
-
-            <h2>Actualmente en desarrollo</h2>
-
-            <p>
-                RSC Loki se encuentra en fase de
-                desarrollo, revisión y pruebas.
-                Todavía no dispone de una versión
-                pública para descarga.
-            </p>
-
-            <span class="badge">
-                En desarrollo
-            </span>
-
-        </div>
-    </div>
-</section>
 
 <section id="descripcion">
     <div class="container">
@@ -1692,51 +1836,108 @@
 </section>
 
 
+
+
+
+<section id="uso">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small">HTML Mail Studio</span>
+            <h2>Utilícelo como usted prefiera</h2>
+            <p>
+                RSC Loki proporciona un entorno gráfico
+                para el diseño de correos electrónicos HTML.
+            </p>
+        </div>
+
+        <div class="terminal-box">
+            <div class="terminal-header">kali@rsc:~</div>
+
+            <div class="terminal">
+                <div class="command">RSC Loki — HTML Mail Studio</div>
+                <div class="command">Editor visual</div>
+                <div class="command">Vista previa HTML</div>
+                <div class="command">Exportación HTML</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
 <section id="instalacion" class="download-section">
     <div class="container">
         <div class="download-box">
 
             <div class="eyebrow">Kali Linux</div>
 
-            <h2>RSC Loki 0.1.0</h2>
+            <h2>Instalar RSC Loki</h2>
 
             <p>
-                Versión en desarrollo.
-                Vista preliminar de la sección de descarga.
+                Vista preliminar del paquete Debian de
+                RSC Loki 0.1.0 para Kali Linux.
+                Actualmente en desarrollo.
             </p>
 
             <div class="download-actions">
-                <a href="../cracklab/#instalacion"
+
+                <a href="#demo-descarga"
                    class="button button-primary">
-                    Descargar Anubis (referencia)
+                    Descargar RSC Loki 0.1.0
                 </a>
 
-                <a href="https://github.com/eaim123/rsc-anubis"
-                   class="button button-secondary"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ver Anubis en GitHub
+                <a href="#demo-descarga"
+                   class="button button-secondary">
+                    Ver código fuente en GitHub
                 </a>
+
             </div>
 
             <p class="download-info">
-                Kali Linux • AMD64 (previsto) • Versión 0.1.0
+                Kali Linux • AMD64 • Versión 0.1.0 • Paquete Debian
             </p>
 
-            <div class="checksum-box">
-                <span class="checksum-title">SHA-256</span>
-                <code>Pendiente de publicación</code>
+            <div class="install-title">
+                1. Actualizar los repositorios de Kali Linux:
             </div>
-
-            <div class="install-title">Instalación</div>
 
             <div class="install-command">
-                Pendiente de publicación
+                sudo apt update
             </div>
 
-            <div class="download-note">
-                RSC Loki se encuentra en desarrollo.
-                Los enlaces corresponden a Anubis como referencia.
+            <div class="install-title">
+                2. Instalar RSC Loki:
+            </div>
+
+            <div class="install-command">
+                [Comando de instalación pendiente]
+            </div>
+
+            <div class="install-title">
+                3. Abrir RSC Loki:
+            </div>
+
+            <div class="install-command">
+                [Comando de inicio pendiente]
+            </div>
+
+            <a href="#demo-descarga" class="release-link">
+                Ver información del Release v0.1.0 →
+            </a>
+
+            <div class="download-note" id="demo-descarga">
+                Antes de instalar se recomienda actualizar
+                los repositorios de Kali Linux.
+
+                <br><br>
+
+                RSC Loki está orientado al diseño visual
+                de correos electrónicos HTML.
+
+                <br><br>
+
+                Versión en desarrollo. Los enlaces son
+                demostrativos y no descargan archivos.
             </div>
 
         </div>

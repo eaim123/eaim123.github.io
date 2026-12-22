@@ -1676,6 +1676,50 @@
 }
 </style>
 
+
+<style id="rsc-unified-cinematic">
+img[src$="/rsc-anubis.png"] {
+    -webkit-mask-image:
+        linear-gradient(to right,
+            transparent, black 18%, black 82%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 14%, black 78%, transparent);
+
+    mask-image:
+        linear-gradient(to right,
+            transparent, black 18%, black 82%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 14%, black 78%, transparent);
+
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+
+    border: none !important;
+    box-shadow: none !important;
+    opacity: 1;
+
+    animation: rsc-unified-glow 6s ease-in-out infinite !important;
+    transition: transform .6s ease !important;
+    transform-origin: center;
+}
+
+img[src$="/rsc-anubis.png"]:hover {
+    transform: scale(1.025) !important;
+}
+
+@keyframes rsc-unified-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    img[src$="/rsc-anubis.png"] {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
 </head>
 
 

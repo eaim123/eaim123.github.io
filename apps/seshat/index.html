@@ -2101,23 +2101,85 @@ img[src$="/seshat-avatar.png"]:hover {
 <section id="instalacion" class="download-section">
     <div class="container">
         <div class="download-box">
+
             <div class="eyebrow">Kali Linux · AMD64</div>
 
-            <h2>RSC Seshat 0.2.0</h2>
+            <h2>Instalar RSC Seshat 0.2.0</h2>
 
             <p>
-                La nueva versión se encuentra en preparación.
-                El instalador Debian y su SHA-256 estarán
-                disponibles después de completar las pruebas.
+                Descargue el paquete Debian oficial de
+                RSC Seshat 0.2.0 e instálelo directamente
+                en Kali Linux.
+            </p>
+
+            <div class="download-buttons">
+
+                <a
+                    href="https://github.com/eaim123/rsc-seshat/releases/download/v0.2.0/rsc-seshat_0.2.0_amd64.deb"
+                    class="button button-primary"
+                >
+                    Descargar RSC Seshat 0.2.0
+                </a>
+
+                <a
+                    href="https://github.com/eaim123/rsc-seshat"
+                    class="button button-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver código en GitHub
+                </a>
+
+                <a
+                    href="https://github.com/eaim123/rsc-seshat/releases/download/v0.2.0/rsc-seshat_0.2.0_amd64.deb.sha256"
+                    class="button button-secondary"
+                >
+                    Descargar SHA-256
+                </a>
+
+            </div>
+
+            <p class="download-info">
+                Kali Linux · AMD64 · Versión 0.2.0 · 2 MB
+            </p>
+
+            <p class="checksum">
+                SHA-256:
+                <code>
+                    4a4dce9eb8546b67b5400448ea00d1fe7482099d446ca7b9a5679ba5d0207182
+                </code>
             </p>
 
             <div class="install-title">
-                Comando previsto de inicio
+                1. Actualizar los repositorios
+            </div>
+
+            <div class="install-command">
+                sudo apt update
+            </div>
+
+            <div class="install-title">
+                2. Instalar el paquete descargado
+            </div>
+
+            <div class="install-command">
+                sudo apt install ./rsc-seshat_0.2.0_amd64.deb
+            </div>
+
+            <div class="install-title">
+                3. Iniciar RSC Seshat
             </div>
 
             <div class="install-command">
                 rsc-seshat start
             </div>
+
+            <div class="download-note">
+                Después de la instalación también puede
+                iniciar RSC Seshat desde el menú de
+                aplicaciones de Kali Linux.
+            </div>
+
         </div>
     </div>
 </section>

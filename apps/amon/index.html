@@ -1721,7 +1721,7 @@ img[src$="/amon-avatar.png"]:hover {
     <img src="../../assets/images/amon-avatar.png"
          alt="RSC Amon" class="cracklab-logo">
 
-    <div><span class="badge">Próximamente</span></div>
+    <div><span class="badge">Disponible</span></div>
 
     <div class="eyebrow">Steganography Laboratory</div>
 
@@ -1741,7 +1741,7 @@ img[src$="/amon-avatar.png"]:hover {
 
     <div class="hero-buttons">
         <a href="#instalacion" class="button button-primary">
-            Información de la versión
+            Descargar e instalar
         </a>
         <a href="#interfaz" class="button button-secondary">
             Ver la aplicación
@@ -1862,17 +1862,33 @@ img[src$="/amon-avatar.png"]:hover {
 </section>
 
 <section id="instalacion" class="download-section">
-        <div class="container">
-            <div class="download-box">
-                <div class="eyebrow">Kali Linux</div>
-                <h2>RSC Amon</h2>
-                <p>Actualmente en preparación.</p>
-                <p class="download-info">
-                    Linux • AMD64 • Interfaz Qt
-                </p>
+    <div class="container">
+        <div class="download-box">
+            <div class="eyebrow">Kali Linux</div>
+            <h2>Instalar RSC Amon</h2>
+            <p>
+                Descargue el paquete Debian oficial de RSC Amon 0.6.0 para Kali Linux
+                (aproximadamente 267 MB). APT instalará automáticamente las dependencias
+                declaradas por el paquete.
+            </p>
+            <div class="download-actions">
+                <a href="https://github.com/eaim123/rsc-amon/releases/download/v0.6.0/rsc-amon_0.6.0_amd64.deb" class="button button-primary">Descargar RSC Amon 0.6.0</a>
+                <a href="https://github.com/eaim123/rsc-amon" class="button button-secondary" target="_blank" rel="noopener noreferrer">Ver código fuente en GitHub</a>
             </div>
+            <p class="download-info">Kali Linux • AMD64 • Versión 0.6.0 • Paquete Debian</p>
+            <div class="checksum-box">
+                <span class="checksum-title">SHA-256</span>
+                <code>525367add4f15a7f0dbff1211542287bf3404b88910943a3f0dd9fe65ae6f1a7</code>
+            </div>
+            <div class="install-title">1. Actualizar los repositorios de Kali Linux:</div>
+            <div class="install-command">sudo apt update</div>
+            <div class="install-title">2. Instalar RSC Amon:</div>
+            <div class="install-command">cd ~/Downloads &amp;&amp; sudo apt install ./rsc-amon_0.6.0_amd64.deb</div>
+            <div class="install-title">3. Iniciar RSC Amon:</div>
+            <div class="install-command">rsc-amon start</div>
         </div>
-    </section>
+    </div>
+</section>
 
 <section>
 <div class="container">

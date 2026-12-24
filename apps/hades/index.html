@@ -1481,6 +1481,282 @@ img[src$="/hades-avatar.png"]:hover {
 }
 </style>
 
+<style id="hades-download-format">
+.eyebrow {
+
+            color:
+                var(--blue-light);
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                4px;
+
+            font-size:
+                0.80rem;
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                15px;
+
+        }
+
+/* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .button {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            min-width:
+                195px;
+
+            padding:
+                13px 24px;
+
+            border-radius:
+                8px;
+
+            font-weight:
+                700;
+
+            transition:
+                0.25s;
+
+        }
+
+/* =========================================================
+           DOWNLOAD / INSTALL
+        ========================================================= */
+
+        .download-section {
+
+            background:
+                rgba(0, 0, 0, 0.12);
+
+        }
+
+.download-box {
+
+            max-width:
+                900px;
+
+            margin:
+                auto;
+
+            padding:
+                55px 30px;
+
+            text-align:
+                center;
+
+            border-radius:
+                18px;
+
+            border:
+
+                1px solid
+                rgba(0, 168, 255, 0.30);
+
+            background:
+
+                radial-gradient(
+                    circle at top,
+                    rgba(0, 168, 255, 0.11),
+                    transparent 60%
+                ),
+
+                var(--panel);
+
+        }
+
+.download-box h2 {
+
+            font-size:
+                2.2rem;
+
+            margin-bottom:
+                15px;
+
+        }
+
+.download-box p {
+
+            max-width:
+                670px;
+
+            margin:
+                0 auto
+                25px;
+
+            color:
+                var(--muted);
+
+        }
+
+.download-actions {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                14px;
+
+            margin-top:
+                28px;
+
+        }
+
+.download-info {
+
+            margin-top:
+                22px !important;
+
+            margin-bottom:
+                0 !important;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.90rem;
+
+        }
+
+.checksum-box {
+
+            max-width:
+                760px;
+
+            margin:
+                20px auto
+                0;
+
+            padding:
+                18px 20px;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(0, 0, 0, 0.28);
+
+            border:
+                1px solid
+                var(--border);
+
+        }
+
+.checksum-title {
+
+            display:
+                block;
+
+            color:
+                var(--blue-light);
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                8px;
+
+        }
+
+.checksum-box code {
+
+            display:
+                block;
+
+            color:
+                #d8e8f3;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size:
+                0.80rem;
+
+            word-break:
+                break-all;
+
+        }
+
+.install-title {
+
+            margin-top:
+                30px;
+
+            color:
+                #d9e6ef;
+
+            font-size:
+                0.92rem;
+
+            font-weight:
+                600;
+
+        }
+
+.install-command {
+
+            max-width:
+                650px;
+
+            margin:
+                16px auto
+                0;
+
+            padding:
+                15px 20px;
+
+            border-radius:
+                8px;
+
+            background:
+                #010407;
+
+            border:
+                1px solid
+                rgba(0, 168, 255, 0.22);
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            color:
+                #dff6ff;
+
+            overflow-x:
+                auto;
+
+        }
+
+.install-command span {
+
+            color:
+                var(--green);
+
+        }
+</style>
 </head>
 
 
@@ -2122,85 +2398,28 @@ img[src$="/hades-avatar.png"]:hover {
 <section id="instalacion" class="download-section">
     <div class="container">
         <div class="download-box">
-
-            <div class="eyebrow">Kali Linux · AMD64</div>
-
-            <h2>Instalar RSC Hades 0.1.0</h2>
-
+            <div class="eyebrow">Kali Linux</div>
+            <h2>Instalar RSC Hades</h2>
             <p>
-                Descargue el paquete Debian oficial de
-                RSC Hades 0.1.0 e instálelo directamente
-                en Kali Linux.
+                Descargue el paquete Debian oficial de RSC Hades 0.1.0 para Kali Linux
+                (aproximadamente 4.2 MB). APT instalará automáticamente las dependencias
+                declaradas por el paquete.
             </p>
-
-            <div class="download-buttons">
-
-                <a
-                    href="https://github.com/eaim123/rsc-hades/releases/download/v0.1.0/rsc-hades_0.1.0_amd64.deb"
-                    class="button button-primary"
-                >
-                    Descargar RSC Hades 0.1.0
-                </a>
-
-                <a
-                    href="https://github.com/eaim123/rsc-hades"
-                    class="button button-secondary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ver código en GitHub
-                </a>
-
-                <a
-                    href="https://github.com/eaim123/rsc-hades/releases/download/v0.1.0/rsc-hades_0.1.0_amd64.deb.sha256"
-                    class="button button-secondary"
-                >
-                    Descargar SHA-256
-                </a>
-
+            <div class="download-actions">
+                <a href="https://github.com/eaim123/rsc-hades/releases/download/v0.1.0/rsc-hades_0.1.0_amd64.deb" class="button button-primary">Descargar RSC Hades 0.1.0</a>
+                <a href="https://github.com/eaim123/rsc-hades" class="button button-secondary" target="_blank" rel="noopener noreferrer">Ver código fuente en GitHub</a>
             </div>
-
-            <p class="download-info">
-                Kali Linux · AMD64 · Versión 0.1.0 · 4.2 MB
-            </p>
-
-            <p class="checksum">
-                SHA-256:
-                <code>
-                    d70864590c4252aac8876d4786df46bd8c89438627742aad609ca34845777b57
-                </code>
-            </p>
-
-            <div class="install-title">
-                1. Actualizar los repositorios
+            <p class="download-info">Kali Linux • AMD64 • Versión 0.1.0 • Paquete Debian</p>
+            <div class="checksum-box">
+                <span class="checksum-title">SHA-256</span>
+                <code>d70864590c4252aac8876d4786df46bd8c89438627742aad609ca34845777b57</code>
             </div>
-
-            <div class="install-command">
-                sudo apt update
-            </div>
-
-            <div class="install-title">
-                2. Instalar el paquete descargado
-            </div>
-
-            <div class="install-command">
-                sudo apt install ./rsc-hades_0.1.0_amd64.deb
-            </div>
-
-            <div class="install-title">
-                3. Iniciar RSC Hades
-            </div>
-
-            <div class="install-command">
-                rsc-hades start
-            </div>
-
-            <div class="download-note">
-                Después de la instalación también puede
-                iniciar RSC Hades desde el menú de
-                aplicaciones de Kali Linux.
-            </div>
-
+            <div class="install-title">1. Actualizar los repositorios de Kali Linux:</div>
+            <div class="install-command">sudo apt update</div>
+            <div class="install-title">2. Instalar RSC Hades:</div>
+            <div class="install-command">cd ~/Downloads &amp;&amp; sudo apt install ./rsc-hades_0.1.0_amd64.deb</div>
+            <div class="install-title">3. Iniciar RSC Hades:</div>
+            <div class="install-command">rsc-hades start</div>
         </div>
     </div>
 </section>

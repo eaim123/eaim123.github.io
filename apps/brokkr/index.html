@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSC Brokkr | Compression &amp; Archive Laboratory</title>
+<style>
+
+        /* =========================================================
+           VARIABLES
+        ========================================================= */
+
+        :root {
+
+            --bg: #100d0b;
+            --bg-soft: #1c1713;
+
+            --panel: rgba(28, 23, 19, 0.90);
+            --panel-dark: rgba(16, 13, 11, 0.96);
+
+            --blue: #d97732;
+            --blue-light: #ffad60;
+
+            --red: #a84d20;
+
+            --green: #38d996;
+            --orange: #ffb347;
+
+            --text: #f2e6da;
+            --muted: #b5a090;
+
+            --border: rgba(217, 119, 50, 0.20);
+
+            --max-width: 1200px;
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 0%,
+                    rgba(217, 119, 50, 0.16),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(168, 77, 32, 0.08),
+                    transparent 28%
+                ),
+
+                linear-gradient(
+                    180deg,
+                    #0c0907 0%,
+                    #211710 50%,
+                    #0c0907 100%
+                );
+
+            color: var(--text);
+
+            line-height: 1.6;
+
+        }
+
+
+        a {
+
+            color: inherit;
+            text-decoration: none;
+
+        }
+
+
+        img {
+
+            max-width: 100%;
+
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background:
+                rgba(16, 13, 11, 0.93);
+
+            backdrop-filter:
+                blur(14px);
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        nav {
+
+            max-width:
+                var(--max-width);
+
+            margin:
+                auto;
+
+            padding:
+                17px 24px;
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+        }
+
+
+        .brand {
+
+            font-size:
+                1.35rem;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                2px;
+
+        }
+
+
+        .brand .blue {
+
+            color:
+                var(--blue);
+
+        }
+
+
+        .brand .red {
+
+            color:
+                var(--red);
+
+        }
+
+
+        .nav-links {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                26px;
+
+            color:
+                #ddc5b1;
+
+            font-size:
+                0.94rem;
+
+        }
+
+
+        .nav-links a {
+
+            transition:
+                0.25s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color:
+                var(--blue-light);
+
+        }
+
+
+        .back {
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                7px;
+
+            padding:
+                8px 14px;
+
+            color:
+                var(--blue-light);
+
+        }
+
+
+        .back:hover {
+
+            background:
+                rgba(217, 119, 50, 0.08);
+
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+
+            min-height:
+                820px;
+
+            padding:
+                70px 24px
+                90px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+        }
+
+
+        .hero::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                900px;
+
+            height:
+                900px;
+
+            left:
+                50%;
+
+            top:
+                -350px;
+
+            transform:
+                translateX(-50%);
+
+            border-radius:
+                50%;
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    rgba(217, 119, 50, 0.14),
+                    transparent 65%
+                );
+
+            pointer-events:
+                none;
+
+        }
+
+
+        .hero::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                650px;
+
+            height:
+                650px;
+
+            right:
+                -300px;
+
+            bottom:
+                -250px;
+
+            border-radius:
+                50%;
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    rgba(168, 77, 32, 0.08),
+                    transparent 65%
+                );
+
+            pointer-events:
+                none;
+
+        }
+
+
+        .hero-container {
+
+            width:
+                100%;
+
+            max-width:
+                var(--max-width);
+
+            margin:
+                auto;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            text-align:
+                center;
+
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .brokkr-logo {
+
+            width:
+                min(430px, 85vw);
+
+            margin:
+                0 auto
+                30px;
+
+            display:
+                block;
+
+            filter:
+
+                drop-shadow(
+                    0 0 30px
+                    rgba(217, 119, 50, 0.25)
+                );
+
+        }
+
+
+        .badge {
+
+            display:
+                inline-block;
+
+            padding:
+                5px 13px;
+
+            margin-bottom:
+                17px;
+
+            border-radius:
+                30px;
+
+            color:
+                var(--green);
+
+            background:
+                rgba(56, 217, 150, 0.10);
+
+            border:
+                1px solid
+                rgba(56, 217, 150, 0.30);
+
+            font-size:
+                0.74rem;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                1px;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .eyebrow {
+
+            color:
+                var(--blue-light);
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                4px;
+
+            font-size:
+                0.80rem;
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        h1 {
+
+            font-size:
+
+                clamp(
+                    3rem,
+                    7vw,
+                    5.5rem
+                );
+
+            line-height:
+                1;
+
+            margin-bottom:
+                22px;
+
+        }
+
+
+        h1 .rsc {
+
+            color:
+                var(--blue);
+
+        }
+
+
+        h1 .lab {
+
+            color:
+                var(--red);
+
+        }
+
+
+        .hero-description {
+
+            max-width:
+                800px;
+
+            margin:
+                0 auto
+                20px;
+
+            color:
+                #cbb6a5;
+
+            font-size:
+                1.10rem;
+
+        }
+
+
+        .version {
+
+            color:
+                var(--muted);
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        .hero-buttons {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                14px;
+
+        }
+
+
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .button {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            min-width:
+                195px;
+
+            padding:
+                13px 24px;
+
+            border-radius:
+                8px;
+
+            font-weight:
+                700;
+
+            transition:
+                0.25s;
+
+        }
+
+
+        .button-primary {
+
+            background:
+                var(--blue);
+
+            color:
+                #100d0b;
+
+            border:
+                1px solid
+                var(--blue);
+
+        }
+
+
+        .button-primary:hover {
+
+            background:
+                var(--blue-light);
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+
+                0 0 25px
+                rgba(217, 119, 50, 0.30);
+
+        }
+
+
+        .button-secondary {
+
+            color:
+                var(--text);
+
+            background:
+                transparent;
+
+            border:
+                1px solid
+                var(--blue);
+
+        }
+
+
+        .button-secondary:hover {
+
+            background:
+                rgba(217, 119, 50, 0.08);
+
+        }
+
+
+        /* =========================================================
+           GENERAL
+        ========================================================= */
+
+        section {
+
+            padding:
+                90px 24px;
+
+        }
+
+
+        .container {
+
+            max-width:
+                var(--max-width);
+
+            margin:
+                auto;
+
+        }
+
+
+        .section-heading {
+
+            text-align:
+                center;
+
+            max-width:
+                780px;
+
+            margin:
+                0 auto
+                50px;
+
+        }
+
+
+        .section-heading .small {
+
+            color:
+                var(--blue);
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                3px;
+
+            text-transform:
+                uppercase;
+
+            font-size:
+                0.78rem;
+
+        }
+
+
+        .section-heading h2 {
+
+            margin-top:
+                10px;
+
+            margin-bottom:
+                15px;
+
+            font-size:
+
+                clamp(
+                    2rem,
+                    4vw,
+                    3rem
+                );
+
+        }
+
+
+        .section-heading p {
+
+            color:
+                var(--muted);
+
+        }
+
+
+        /* =========================================================
+           INTERFAZ
+        ========================================================= */
+
+        .interface-section {
+
+            background:
+
+                linear-gradient(
+                    180deg,
+                    transparent,
+                    rgba(217, 119, 50, 0.035),
+                    transparent
+                );
+
+        }
+
+
+        .interface-frame {
+
+            max-width:
+                1080px;
+
+            margin:
+                auto;
+
+            padding:
+                2px;
+
+            border-radius:
+                18px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--blue),
+                    rgba(255, 173, 96, 0.25),
+                    var(--red)
+                );
+
+            box-shadow:
+
+                0 30px 75px
+                rgba(0, 0, 0, 0.55),
+
+                0 0 35px
+                rgba(217, 119, 50, 0.10);
+
+        }
+
+
+        .interface-inner {
+
+            padding:
+                10px;
+
+            border-radius:
+                16px;
+
+            background:
+                #100d0b;
+
+        }
+
+
+        .interface-inner img {
+
+            display:
+                block;
+
+            width:
+                100%;
+
+            height:
+                auto;
+
+            border-radius:
+                10px;
+
+            border:
+
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+        }
+
+
+        .interface-caption {
+
+            text-align:
+                center;
+
+            margin-top:
+                22px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.92rem;
+
+        }
+
+
+        /* =========================================================
+           FEATURES
+        ========================================================= */
+
+        .feature-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+
+                repeat(
+                    auto-fit,
+                    minmax(250px, 1fr)
+                );
+
+            gap:
+                22px;
+
+        }
+
+
+        .feature-card {
+
+            padding:
+                30px;
+
+            background:
+                var(--panel);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                14px;
+
+            transition:
+                0.3s;
+
+        }
+
+
+        .feature-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(217, 119, 50, 0.55);
+
+            box-shadow:
+
+                0 18px 45px
+                rgba(0, 0, 0, 0.28);
+
+        }
+
+
+        .feature-icon {
+
+            font-size:
+                2rem;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .feature-card h3 {
+
+            margin-bottom:
+                10px;
+
+            font-size:
+                1.25rem;
+
+        }
+
+
+        .feature-card p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.92rem;
+
+        }
+
+
+        /* =========================================================
+           FORMATOS
+        ========================================================= */
+
+        .formats-section {
+
+            background:
+                rgba(0, 0, 0, 0.14);
+
+        }
+
+
+        .formats-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+
+                repeat(
+                    auto-fit,
+                    minmax(180px, 1fr)
+                );
+
+            gap:
+                18px;
+
+        }
+
+
+        .format-card {
+
+            padding:
+                28px 20px;
+
+            text-align:
+                center;
+
+            border-radius:
+                12px;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(37, 28, 22, 0.95),
+                    rgba(16, 13, 11, 0.95)
+                );
+
+            border:
+                1px solid
+                var(--border);
+
+            transition:
+                0.25s;
+
+        }
+
+
+        .format-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            border-color:
+                rgba(217, 119, 50, 0.50);
+
+        }
+
+
+        .format-card strong {
+
+            display:
+                block;
+
+            color:
+                var(--blue-light);
+
+            font-size:
+                1.25rem;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .format-card span {
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.88rem;
+
+        }
+
+
+        /* =========================================================
+           MOTORES
+        ========================================================= */
+
+        .security-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                20px;
+
+            max-width:
+                1000px;
+
+            margin:
+                auto;
+
+        }
+
+
+        .security-card {
+
+            padding:
+                32px 22px;
+
+            text-align:
+                center;
+
+            background:
+                var(--panel);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                14px;
+
+        }
+
+
+        .security-card h3 {
+
+            color:
+                var(--blue-light);
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .security-card p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.90rem;
+
+        }
+
+
+        /* =========================================================
+           TERMINAL
+        ========================================================= */
+
+        .terminal-box {
+
+            max-width:
+                900px;
+
+            margin:
+                auto;
+
+            overflow:
+                hidden;
+
+            border-radius:
+                14px;
+
+            background:
+                #0c0907;
+
+            border:
+
+                1px solid
+                rgba(217, 119, 50, 0.28);
+
+            box-shadow:
+
+                0 18px 50px
+                rgba(0, 0, 0, 0.35);
+
+        }
+
+
+        .terminal-header {
+
+            padding:
+                13px 18px;
+
+            background:
+                #211710;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.82rem;
+
+            border-bottom:
+
+                1px solid
+                rgba(255, 255, 255, 0.07);
+
+        }
+
+
+        .terminal {
+
+            padding:
+                27px;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            color:
+                #ffcf9f;
+
+            line-height:
+                2;
+
+            overflow-x:
+                auto;
+
+        }
+
+
+        .prompt {
+
+            color:
+                var(--green);
+
+            margin-right:
+                8px;
+
+        }
+
+
+        .command {
+
+            color:
+                #f2e6da;
+
+        }
+
+
+        /* =========================================================
+           DOWNLOAD / INSTALL
+        ========================================================= */
+
+        .download-section {
+
+            background:
+                rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        .download-box {
+
+            max-width:
+                900px;
+
+            margin:
+                auto;
+
+            padding:
+                55px 30px;
+
+            text-align:
+                center;
+
+            border-radius:
+                18px;
+
+            border:
+
+                1px solid
+                rgba(217, 119, 50, 0.30);
+
+            background:
+
+                radial-gradient(
+                    circle at top,
+                    rgba(217, 119, 50, 0.11),
+                    transparent 60%
+                ),
+
+                var(--panel);
+
+        }
+
+
+        .download-box h2 {
+
+            font-size:
+                2.2rem;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .download-box p {
+
+            max-width:
+                670px;
+
+            margin:
+                0 auto
+                25px;
+
+            color:
+                var(--muted);
+
+        }
+
+
+        .download-actions {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                14px;
+
+            margin-top:
+                28px;
+
+        }
+
+
+        .download-info {
+
+            margin-top:
+                22px !important;
+
+            margin-bottom:
+                0 !important;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.90rem;
+
+        }
+
+
+        .checksum-box {
+
+            max-width:
+                760px;
+
+            margin:
+                20px auto
+                0;
+
+            padding:
+                18px 20px;
+
+            border-radius:
+                10px;
+
+            background:
+                rgba(0, 0, 0, 0.28);
+
+            border:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .checksum-title {
+
+            display:
+                block;
+
+            color:
+                var(--blue-light);
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .checksum-box code {
+
+            display:
+                block;
+
+            color:
+                #d8e8f3;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size:
+                0.80rem;
+
+            word-break:
+                break-all;
+
+        }
+
+
+        .install-title {
+
+            margin-top:
+                30px;
+
+            color:
+                #ddc5b1;
+
+            font-size:
+                0.92rem;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .install-command {
+
+            max-width:
+                650px;
+
+            margin:
+                16px auto
+                0;
+
+            padding:
+                15px 20px;
+
+            border-radius:
+                8px;
+
+            background:
+                #0c0907;
+
+            border:
+                1px solid
+                rgba(217, 119, 50, 0.22);
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            color:
+                #f2e6da;
+
+            overflow-x:
+                auto;
+
+        }
+
+
+        .install-command span {
+
+            color:
+                var(--green);
+
+        }
+
+
+        .release-link {
+
+            display:
+                inline-block;
+
+            margin-top:
+                22px;
+
+            color:
+                var(--blue-light);
+
+            font-size:
+                0.88rem;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .release-link:hover {
+
+            color:
+                var(--text);
+
+        }
+
+
+        .download-note {
+
+            margin-top:
+                22px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.85rem;
+
+        }
+
+
+        /* =========================================================
+           EDUCATIONAL NOTICE
+        ========================================================= */
+
+        .education-box {
+
+            max-width:
+                900px;
+
+            margin:
+                auto;
+
+            padding:
+                40px;
+
+            text-align:
+                center;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                16px;
+
+            background:
+                var(--panel);
+
+        }
+
+
+        .education-box h2 {
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .education-box p {
+
+            color:
+                var(--muted);
+
+            max-width:
+                720px;
+
+            margin:
+                auto;
+
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+
+            padding:
+                48px 24px;
+
+            text-align:
+                center;
+
+            background:
+                #0c0907;
+
+            border-top:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .footer-brand {
+
+            font-size:
+                1.3rem;
+
+            font-weight:
+                800;
+
+            margin-bottom:
+                7px;
+
+        }
+
+
+        footer p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.88rem;
+
+        }
+
+
+        .developer {
+
+            margin-top:
+                10px;
+
+            color:
+                #ddc5b1;
+
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .security-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .brokkr-logo {
+
+                width:
+                    min(350px, 82vw);
+
+            }
+
+        }
+
+
+        @media (max-width: 760px) {
+
+            .nav-links a:not(.back) {
+
+                display:
+                    none;
+
+            }
+
+
+            .hero {
+
+                min-height:
+                    auto;
+
+                padding-top:
+                    60px;
+
+            }
+
+
+            section {
+
+                padding:
+                    65px 18px;
+
+            }
+
+
+            .education-box {
+
+                padding:
+                    30px 22px;
+
+            }
+
+        }
+
+    </style><style id="rsc-unified-cinematic">
+img[src$="/brokkr-avatar.png"] {
+    -webkit-mask-image:
+        linear-gradient(to right,
+            transparent, black 18%, black 82%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 14%, black 78%, transparent);
+
+    mask-image:
+        linear-gradient(to right,
+            transparent, black 18%, black 82%, transparent),
+        linear-gradient(to bottom,
+            transparent, black 14%, black 78%, transparent);
+
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+
+    border: none !important;
+    box-shadow: none !important;
+    opacity: 1;
+
+    animation: rsc-unified-glow 6s ease-in-out infinite !important;
+    transition: transform .6s ease !important;
+    transform-origin: center;
+}
+
+img[src$="/brokkr-avatar.png"]:hover {
+    transform: scale(1.025) !important;
+}
+
+@keyframes rsc-unified-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    img[src$="/brokkr-avatar.png"] {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+    <a href="../../" class="brand">
+        <span class="blue">RSC</span>
+        <span class="red">Brokkr</span>
+    </a>
+    <div class="nav-links">
+        <a href="#interfaz">Interfaz</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#instalacion">Descarga</a>
+        <a href="../../#aplicaciones" class="back">← Volver a RSC</a>
+    </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-container">
+
+    <img src="../../assets/images/brokkr-avatar.png"
+         alt="RSC Brokkr" class="brokkr-logo">
+
+    <div><span class="badge">Próximamente</span></div>
+
+    <div class="eyebrow">Compression &amp; Archive Laboratory</div>
+
+    <h1>
+        <span class="rsc">RSC</span>
+        <span class="lab">Brokkr</span>
+    </h1>
+
+    <p class="hero-description">
+        Laboratorio gráfico para la creación, extracción,
+        inspección y verificación de archivos comprimidos
+        en entornos Linux.
+    </p>
+
+    <div class="version">
+        v0.1.0 • ZIP • 7Z • RAR • Kali Linux
+    </div>
+
+    <div class="hero-buttons">
+        <a href="#instalacion" class="button button-primary">
+            Descargar e instalar
+        </a>
+        <a href="#interfaz" class="button button-secondary">
+            Ver la aplicación
+        </a>
+    </div>
+
+</div>
+</section>
+
+<section id="interfaz" class="interface-section">
+<div class="container">
+
+    <div class="section-heading">
+        <span class="small">Interfaz gráfica</span>
+        <h2>RSC Brokkr en acción</h2>
+        <p>Gestión de archivos comprimidos desde una interfaz gráfica integrada.</p>
+    </div>
+
+    <div class="interface-frame">
+        <div class="interface-inner">
+            <img src="../../assets/images/brokkr-app.png"
+                 alt="Interfaz gráfica de RSC Brokkr">
+        </div>
+    </div>
+
+    <p class="interface-caption">
+        RSC Brokkr v0.1.0 ejecutándose en Kali Linux.
+    </p>
+
+</div>
+</section>
+
+<section id="caracteristicas">
+<div class="container">
+
+    <div class="section-heading">
+        <span class="small">Funcionalidades</span>
+        <h2>Gestión de archivos comprimidos</h2>
+        <p>Herramientas de compresión y extracción en una sola aplicación.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Compresión</h3>
+            <p>Cree archivos comprimidos a partir de archivos y directorios.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">📂</div>
+            <h3>Extracción</h3>
+            <p>Extraiga archivos comprimidos en el directorio seleccionado.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Inspección</h3>
+            <p>Consulte el contenido de un archivo sin necesidad de extraerlo.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Contraseñas</h3>
+            <p>Cree y gestione archivos comprimidos protegidos mediante contraseña.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">✓</div>
+            <h3>Integridad</h3>
+            <p>Verifique la integridad de los archivos comprimidos.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Interfaz gráfica</h3>
+            <p>Aplicación de escritorio desarrollada con Qt para Linux.</p>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<section id="formatos" class="formats-section">
+<div class="container">
+
+    <div class="section-heading">
+        <span class="small">Compatibilidad</span>
+        <h2>Formatos soportados</h2>
+    </div>
+
+    <div class="formats-grid">
+
+        <div class="format-card">
+            <strong>ZIP</strong>
+            <span>Compresión de uso general</span>
+        </div>
+
+        <div class="format-card">
+            <strong>7Z</strong>
+            <span>Formato de alta compresión</span>
+        </div>
+
+        <div class="format-card">
+            <strong>RAR</strong>
+            <span>Formato de archivo comprimido</span>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section id="descripcion">
+<div class="container">
+
+    <div class="education-box">
+
+        <div class="eyebrow">
+            Forja • Precisión • Resistencia
+        </div>
+
+        <h2>¿Por qué Brokkr?</h2>
+
+        <p>
+            Inspirado en Brokkr, el herrero enano de la mitología
+            nórdica que participó en la creación de Mjölnir,
+            el martillo de Thor.
+            RSC Brokkr representa la precisión y el trabajo
+            de transformar, compactar y organizar archivos.
+        </p>
+
+    </div>
+</div>
+</section>
+
+<section id="instalacion" class="download-section">
+<div class="container">
+
+    <div class="download-box">
+
+        <div class="eyebrow">Kali Linux</div>
+
+        <h2>Instalar RSC Brokkr</h2>
+
+        <p>
+            El paquete Debian de RSC Brokkr 0.1.0
+            estará disponible próximamente.
+        </p>
+
+        <p class="download-info">
+            Kali Linux • AMD64 • Versión 0.1.0 • Paquete Debian
+        </p>
+
+    </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+
+    <div class="education-box">
+
+        <div class="eyebrow">RSC Education</div>
+
+        <h2>Una herramienta más de la familia RSC</h2>
+
+        <p>
+            RSC Brokkr forma parte del conjunto de aplicaciones
+            desarrolladas por RSC para facilitar tareas prácticas,
+            aprendizaje y trabajo técnico en entornos Linux.
+        </p>
+
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-brand">RSC Brokkr</div>
+
+    <p>Compression &amp; Archive Laboratory</p>
+
+    <p class="developer">Desarrollado por Eddy Infante M</p>
+
+    <p>© 2026 RSC • Routing • Switching • Cyber</p>
+
+    <p>ZIP • 7Z • RAR • Kali Linux</p>
+
+</footer>
+
+</body>
+</html>
